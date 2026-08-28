@@ -1,0 +1,46 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f5f5f5;
+}
+
+#tulokset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.peli {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.peli h3 {
+    margin-top: 0;
+}
+
+.kokonais {
+    grid-column: 1 / -1;
+    padding: 20px;
+    background: #dff0d8;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    body {
+        margin: 10px;
+    }
+
+    .peli {
+        padding: 12px;
+    }
+
+    .kokonais {
+        font-size: 1.1rem;
+    }
+}
