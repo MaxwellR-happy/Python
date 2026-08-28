@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelien provisiolaskuri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+
+        .peli {
+            background: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .kokonais {
+            margin-top: 20px;
+            padding: 15px;
+            background: #dff0d8;
+            border-radius: 5px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Pelien provisiolaskuri</h1>
+
+    <div id="tulokset"></div>
+
+    <script>
+        const pelit = [
+            { nimi: "Lotto", kpl: 2, hinta: 5, provisio_prosentti: 8 },
+            { nimi: "Vikinglotto", kpl: 6, hinta: 2, provisio_prosentti: 8 },
+            { nimi: "Eurojackpot", kpl: 1, hinta: 10, provisio_prosentti: 8 },
+            { nimi: "Keno", kpl: 16, hinta: 5, provisio_prosentti: 6 },
+            { nimi: "Lomatonni", kpl: 2, hinta: 1, provisio_prosentti: 5 },
+            { nimi: "Kaikki tai ei mitaan", kpl: 2, hinta: 2, provisio_prosentti: 6 },
+            { nimi: "Synttarit", kpl: 2, hinta: 1, provisio_prosentti: 6 },
+            { nimi: "Arvat", kpl: 2, hinta: 1, provisio_prosentti: 6 },
+            { nimi: "Jokeri", kpl: 2, hinta: 12, provisio_prosentti: 5 },
+            { nimi: "Vakio", kpl: 2, hinta: 1, provisio_prosentti: 7 },
+            { nimi: "Vedonlyantipelit", kpl: 2, hinta: 1, provisio_prosentti: 6 },
+            { nimi: "Voittaja", kpl: 2, hinta: 1, provisio_prosentti: 2 },
+            { nimi: "Sija", kpl: 2, hinta: 1, provisio_prosentti: 2 },
+            { nimi: "Kaksari", kpl: 2, hinta: 1, provisio_prosentti: 2 },
+            { nimi: "Eksakta", kpl: 2, hinta: 1, provisio_prosentti: 2 },
+            { nimi: "Paivan duo", kpl: 2, hinta: 1, provisio_prosentti: 3 },
+            { nimi: "Troikka", kpl: 2, hinta: 1, provisio_prosentti: 3.5 },
+            { nimi: "Sijapari", kpl: 2, hinta: 1, provisio_prosentti: 2 },
+            { nimi: "10 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 6.5 },
+            { nimi: "9 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 6.4 },
+            { nimi: "8 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 6.4 },
+            { nimi: "7 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 6.4 },
+            { nimi: "6 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 6.4 },
+            { nimi: "5 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 6.1 },
+            { nimi: "4 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 5.6 },
+            { nimi: "3 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 4.8 },
+            { nimi: "2 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 3.5 },
+            { nimi: "1 kohdetta", kpl: 2, hinta: 1, provisio_prosentti: 2 },
+            { nimi: "Toto4", kpl: 2, hinta: 1, provisio_prosentti: 8 },
+            { nimi: "Toto5", kpl: 2, hinta: 1, provisio_prosentti: 8 },
+            { nimi: "Toto64", kpl: 2, hinta: 1, provisio_prosentti: 8 },
+            { nimi: "Toto65", kpl: 2, hinta: 1, provisio_prosentti: 8 },
+            { nimi: "Toto75", kpl: 2, hinta: 1, provisio_prosentti: 8 },
+            { nimi: "Toto76", kpl: 2, hinta: 1, provisio_prosentti: 8 },
+            { nimi: "Toto86", kpl: 2, hinta: 1, provisio_prosentti: 8 }
+        ];
+
+        let kokonaisprovisio = 0;
+        const tulokset = document.getElementById("tulokset");
+
+        pelit.forEach(peli => {
+            const myynti = peli.kpl * peli.hinta;
+            const provisio = myynti * peli.provisio_prosentti / 100;
+
+            kokonaisprovisio += provisio;
+
+            tulokset.innerHTML += `
+                <div class="peli">
+                    <h3>${peli.nimi}</h3>
+                    <p>Kpl: ${peli.kpl}</p>
+                    <p>Myynti: ${myynti.toFixed(2)} €</p>
+                    <p>Provisio (${peli.provisio_prosentti}%): ${provisio.toFixed(2)} €</p>
+                </div>
+            `;
+        });
+
+        tulokset.innerHTML += `
+            <div class="kokonais">
+                Kokonaisprovisio: ${kokonaisprovisio.toFixed(2)} €
+            </div>
+        `;
+    </script>
+
+</body>
+</html>
